@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Energy Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --ink:#18140C;
+    --label:#4A3D22;
+    --desc:#5E4F32;
+    --line:#CBC0A0;
+    --accent:#8C7640;
+    --accent-dark:#5C4A20;
+    --card:#F0EAD6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Hind Siliguri', sans-serif;
+    line-height:1.65;
+    padding-bottom:60px;
+  }
+  .wrap{max-width:640px; margin:0 auto; padding:0 26px;}
+
+  /* ---------- HERO ---------- */
+  header.hero{ padding:56px 26px 10px; max-width:640px; margin:0 auto; }
+  .eyebrow{
+    font-family:'EB Garamond', serif;
+    font-size:13px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--desc);
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:44px;
+    line-height:1.12;
+    margin:0 0 6px;
+    color:var(--ink);
+  }
+  .hero h1 em{
+    display:block;
+    font-style:italic;
+    font-weight:600;
+    color:var(--accent-dark);
+  }
+  .hero .sub{
+    margin-top:22px;
+    font-size:16.5px;
+    color:var(--ink);
+  }
+  .hero .sub .en{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    color:var(--desc);
+    display:block;
+    margin-top:4px;
+  }
+
+  /* ---------- Core concepts (collapsible) ---------- */
+  details.concept{
+    margin-top:34px;
+    border-top:1px solid var(--line);
+    padding-top:18px;
+  }
+  details.concept summary{
+    list-style:none;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+  }
+  details.concept summary::-webkit-details-marker{ display:none; }
+  .concept-title{ font-size:15.5px; color:var(--ink); }
+  .concept-title .en{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    color:var(--desc);
+    font-size:14.5px;
+    display:block;
+    margin-top:2px;
+  }
+  .chevron{
+    color:var(--label);
+    transition:transform 0.2s ease;
+    flex-shrink:0;
+    margin-left:12px;
+    font-size:13px;
+  }
+  details.concept[open] .chevron{ transform:rotate(180deg); }
+  .concept-body{
+    padding:16px 0 4px;
+    font-size:14.5px;
+    color:#1E1A10;
+  }
+  .concept-item{
+    padding:26px 0;
+    border-top:1px solid var(--line);
+  }
+  .concept-item:first-child{ border-top:none; padding-top:6px; }
+  .concept-num{
+    font-family:'EB Garamond', serif;
+    font-size:12.5px;
+    letter-spacing:0.1em;
+    color:var(--desc);
+    margin-bottom:10px;
+  }
+  .concept-item h3{
+    font-family:'Noto Serif Bengali', serif;
+    font-size:18.5px;
+    font-weight:700;
+    color:var(--ink);
+    margin:0 0 4px;
+  }
+  .concept-item .csub{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    font-size:13.5px;
+    color:var(--desc);
+    margin-bottom:14px;
+  }
+  .concept-item .cbody{
+    font-size:14.5px;
+    color:#1E1A10;
+    margin-bottom:14px;
+  }
+  .concept-item .cquote{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    font-size:13.5px;
+    line-height:1.7;
+    color:var(--desc);
+    border-left:2px solid var(--line);
+    padding-left:16px;
+  }
+
+  /* ---------- Sections ---------- */
+  section{
+    max-width:640px;
+    margin:0 auto;
+    padding:36px 26px;
+    border-top:1px solid var(--line);
+  }
+  .sec-head{
+    font-family:'Noto Serif Bengali', serif;
+    font-style:italic;
+    font-size:19px;
+    color:var(--ink);
+    margin:0 0 6px;
+  }
+  .sec-head .en{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    color:var(--desc);
+    font-weight:400;
+    font-size:17px;
+    display:block;
+    margin-top:3px;
+  }
+  .sec-desc{
+    font-size:14px;
+    color:#332B14;
+    margin:0 0 28px;
+    max-width:56ch;
+  }
+  .sec-desc .en{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    color:var(--desc);
+    display:block;
+    margin-top:4px;
+  }
+
+  .grid2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px 28px;
+  }
+  @media(max-width:520px){ .grid2{grid-template-columns:1fr;} }
+
+  .field{ margin-bottom:26px; }
+  .field:last-child{ margin-bottom:0; }
+  .field label{
+    display:block;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--label);
+    margin-bottom:4px;
+  }
+  .field label .caps{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    font-weight:400;
+    letter-spacing:0.02em;
+    color:var(--desc);
+    text-transform:uppercase;
+    font-size:12.5px;
+    display:block;
+    margin-top:2px;
+  }
+  .field .fdesc{
+    font-size:13px;
+    color:var(--desc);
+    margin-bottom:10px;
+  }
+  .field .fdesc .en{ font-family:'EB Garamond', serif; font-style:italic; display:block; margin-top:2px; }
+
+  input[type=number], input[type=text], select{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--line);
+    padding:6px 2px 10px;
+    color:var(--ink);
+    font-size:19px;
+    font-family:'Hind Siliguri', sans-serif;
+    border-radius:0;
+    appearance:none;
+    -webkit-appearance:none;
+  }
+  select{
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0L5 6L10 0' fill='%234A3D22'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 4px center;
+    padding-right:20px;
+    cursor:pointer;
+  }
+  input::placeholder{ color:#A79A78; }
+  input:focus, select:focus{
+    outline:none;
+    border-bottom:1px solid var(--accent-dark);
+  }
+
+  /* ---------- Purchase button ---------- */
+  .calc-btn{
+    width:100%;
+    margin-top:12px;
+    background:var(--accent);
+    color:#FBF8EF;
+    border:none;
+    border-radius:4px;
+    padding:16px 20px;
+    font-family:'Hind Siliguri', sans-serif;
+    font-size:14.5px;
+    letter-spacing:0.04em;
+    cursor:pointer;
+  }
+  .calc-btn:hover{ background:var(--accent-dark); }
+  .calc-btn .en{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    text-transform:uppercase;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    display:block;
+    margin-top:4px;
+  }
+
+  /* ---------- Result ---------- */
+  .result{
+    display:none;
+    margin-top:28px;
+    padding-top:22px;
+    border-top:2px solid var(--ink);
+  }
+  .result.show{ display:block; }
+  .result-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding:14px 0;
+    border-top:1px solid var(--line);
+    font-size:14.5px;
+    gap:16px;
+  }
+  .result-row:first-of-type{ border-top:none; }
+  .result-row .k{ color:#332B14; }
+  .result-row .k .en{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    color:var(--desc);
+    display:block;
+    margin-top:2px;
+  }
+  .result-row .v{ font-weight:600; color:var(--ink); white-space:nowrap; }
+  .verdict{
+    margin-top:18px;
+    padding:14px 16px;
+    border-radius:6px;
+    font-size:13.5px;
+    background:rgba(140,118,64,0.10);
+    color:#1E1A10;
+  }
+
+  /* ---------- Life energy highlight card ---------- */
+  .lec-card{
+    margin-top:22px;
+    background:var(--card);
+    border-radius:10px;
+    padding:26px 24px;
+  }
+  .lec-label{
+    font-family:'EB Garamond', serif;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--desc);
+    margin-bottom:12px;
+  }
+  .lec-value{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:38px;
+    color:var(--ink);
+  }
+  .lec-value .unit{
+    font-family:'Hind Siliguri', sans-serif;
+    font-weight:600;
+    font-size:19px;
+    color:var(--ink);
+  }
+  .lec-sub{
+    font-size:13.5px;
+    color:#332B14;
+    margin-top:12px;
+  }
+  .lec-sub-en{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    font-size:13px;
+    color:var(--desc);
+    margin-top:3px;
+  }
+
+  /* ---------- Think before you buy ---------- */
+  .think-section{
+    margin-top:36px;
+    border-top:1px solid var(--line);
+    padding-top:26px;
+  }
+  .think-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:22px;
+    gap:12px;
+  }
+  .think-title{
+    font-family:'Noto Serif Bengali', serif;
+    font-style:italic;
+    font-size:17px;
+    color:var(--ink);
+  }
+  .think-title .en{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    color:var(--desc);
+    font-size:15px;
+    display:block;
+    margin-top:3px;
+  }
+  .think-badge{
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:5px 14px;
+    font-size:12.5px;
+    color:var(--label);
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .think-q{
+    padding:20px 0;
+    border-top:1px solid var(--line);
+  }
+  .think-q:first-of-type{ border-top:none; padding-top:0; }
+  .think-q h4{
+    font-family:'Noto Serif Bengali', serif;
+    font-size:16px;
+    font-weight:700;
+    color:var(--ink);
+    margin:0 0 4px;
+  }
+  .think-q .qen{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    font-size:13px;
+    color:var(--desc);
+    margin-bottom:10px;
+  }
+  .think-q .qbody{
+    font-size:13.5px;
+    color:#332B14;
+  }
+  .think-q .qbody .en{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    color:var(--desc);
+    display:block;
+    margin-top:4px;
+  }
+
+  /* ---------- Use-case cards ---------- */
+  .usecase{
+    display:flex;
+    gap:16px;
+    padding:20px 0;
+    border-top:1px solid var(--line);
+  }
+  .usecase:first-of-type{ border-top:none; padding-top:0; }
+  .usecase .icon{ font-size:22px; line-height:1; flex-shrink:0; margin-top:2px; }
+  .usecase h3{
+    font-family:'Noto Serif Bengali', serif;
+    font-size:15.5px;
+    margin:0 0 6px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .usecase h3 .en{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    font-weight:400;
+    color:var(--desc);
+    font-size:14px;
+    display:block;
+    margin-top:2px;
+  }
+  .usecase p{
+    margin:0;
+    font-size:13.5px;
+    color:#332B14;
+  }
+
+  /* ---------- Quote ---------- */
+  .quote-block{
+    text-align:center;
+    padding:50px 26px;
+    max-width:640px;
+    margin:0 auto;
+    border-top:1px solid var(--line);
+  }
+  .quote-block .bn{
+    font-family:'Noto Serif Bengali', serif;
+    font-style:italic;
+    font-size:19px;
+    color:var(--ink);
+    margin-bottom:8px;
+  }
+  .quote-block .en{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    font-size:14.5px;
+    color:var(--desc);
+  }
+
+  footer{
+    max-width:640px;
+    margin:0 auto;
+    padding:24px 26px 40px;
+    text-align:center;
+    font-size:12.5px;
+    color:var(--desc);
+  }
+  footer .en{ font-family:'EB Garamond', serif; font-style:italic; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">Your Money or Your Life</div>
+  <h1>Life Energy<em>Calculator</em></h1>
+  <p class="sub">প্রতিটি কেনাকাটা শুধু টাকা নয়, জীবনের কিছু ঘণ্টা খরচ করে। <span class="en">(Every purchase costs not just money, but hours of your life.)</span></p>
+
+  <details class="concept">
+    <summary>
+      <div class="concept-title">মূল ধারণা<span class="en">(Core Concepts from "Your Money or Your Life")</span></div>
+      <span class="chevron">▾</span>
+    </summary>
+    <div class="concept-body">
+
+      <div class="concept-item">
+        <div class="concept-num">০১</div>
+        <h3>জীবন-শক্তি কী?</h3>
+        <div class="csub">What is Life Energy?</div>
+        <div class="cbody">আপনার জীবনে সবচেয়ে সীমিত সম্পদ হলো সময়। আপনি যখন কাজ করেন, তখন আসলে আপনার জীবনেরই একটা অংশ — অর্থাৎ জীবন-শক্তি — টাকার বিনিময়ে দিয়ে দেন। তাই টাকা মূলত জমানো জীবন-শক্তি ছাড়া আর কিছু নয়। কিছু কিনলে আপনি শুধু টাকা খরচ করছেন না, জীবনের কিছু ঘণ্টাও দিয়ে দিচ্ছেন।</div>
+        <div class="cquote">The most finite resource in your life is time. When you work, you are exchanging a portion of your life — your life energy — for money. Money, therefore, represents stored life energy. When you spend it, you are not merely handing over currency; you are trading irreplaceable hours of your existence.</div>
+      </div>
+
+      <div class="concept-item">
+        <div class="concept-num">০২</div>
+        <h3>বেতন কি আসল আয়?</h3>
+        <div class="csub">Is Your Salary Your Real Income?</div>
+        <div class="cbody">না। আপনার বেতনের একটা বড় অংশ আসলে কাজে যাওয়ার খরচ মেটাতেই চলে যায়। যাতায়াত, পোশাক, বাইরে খাওয়া, ক্লান্তি কাটানোর খরচ — এগুলো বাদ দিলে যা থাকে সেটাই আপনার প্রকৃত আয়।</div>
+        <div class="cquote">No. A significant portion of your salary is consumed by the very act of going to work — transport, clothing, meals, and the cost of recovering from exhaustion. What remains after these deductions is your real income.</div>
+      </div>
+
+      <div class="concept-item">
+        <div class="concept-num">০৩</div>
+        <h3>সুযোগ-ব্যয় — অদৃশ্য মূল্য</h3>
+        <div class="csub">Opportunity Cost — The Invisible Price</div>
+        <div class="cbody">প্রতিটি কেনাকাটার একটা অদৃশ্য মূল্য আছে — সেই টাকাটা যদি বিনিয়োগ করা হতো, ভবিষ্যতে কত হতো। একটি ৫০,০০০ টাকার কেনাকাটা শুধু ৫০,০০০ টাকার ক্ষতি নয় — এটা হয়তো ২০ বছর পর কয়েক লক্ষ টাকার সুযোগ হারানো।</div>
+        <div class="cquote">Every purchase carries an invisible price — what that money could have become if invested. A purchase isn't just a loss today; it may represent hundreds of thousands in foregone wealth decades later.</div>
+      </div>
+
+      <div class="concept-item">
+        <div class="concept-num">০৪</div>
+        <h3>যথেষ্ট মানে কী? — 'Enough' ধারণা</h3>
+        <div class="csub">What is 'Enough'?</div>
+        <div class="cbody">আধুনিক সমাজ আমাদের বোঝায় যে আরও বেশি মানেই আরও ভালো। কিন্তু Vicki Robin দেখিয়েছেন, একটা নির্দিষ্ট পর্যায়ের পর বেশি জিনিস কম সুখ দেয়। 'যথেষ্ট' মানে হলো সেই বিন্দু যেখানে আপনার প্রকৃত প্রয়োজন পূরণ হয়। এর বাইরে যা কিছু, সেটাই জীবন-শক্তির অপচয়।</div>
+        <div class="cquote">Modern culture conditions us to believe 'more is better.' But Vicki Robin demonstrated that beyond a certain point, more possessions yield less happiness. 'Enough' is the point where your genuine needs are met. Anything beyond that is life energy wasted.</div>
+      </div>
+
+      <div class="concept-item">
+        <div class="concept-num">০৫</div>
+        <h3>আর্থিক স্বাধীনতার সাথে সংযোগ</h3>
+        <div class="csub">The Link to Financial Independence</div>
+        <div class="cbody">প্রতিটি অপ্রয়োজনীয় কেনাকাটা দুইভাবে আর্থিক স্বাধীনতাকে দূরে ঠেলে দেয়: এক, সঞ্চয় কমায়; দুই, বিনিয়োগের সুযোগ নষ্ট করে। তখন কাজ করাটা বাধ্যতামূলক থাকে না — এটাই আর্থিক স্বাধীনতা।</div>
+        <div class="cquote">Every unnecessary purchase delays financial independence in two ways: it reduces savings, and it destroys an investment opportunity. At that moment, work becomes a choice, not a necessity. That is financial independence.</div>
+      </div>
+
+    </div>
+  </details>
+</header>
+
+<div class="wrap"></div>
+
+<section id="income">
+  <h2 class="sec-head">আয়<span class="en">(Income)</span></h2>
+
+  <div class="grid2">
+    <div class="field">
+      <label for="salary">মাসিক বেতন <span class="caps">(Monthly Salary) (৳)</span></label>
+      <input type="number" id="salary" placeholder="৫০০০০" min="0">
+    </div>
+    <div class="field">
+      <label for="tax">মাসিক ট্যাক্স <span class="caps">(Monthly Tax) (৳)</span></label>
+      <div class="fdesc">প্রতি মাসে যে পরিমাণ ট্যাক্স কাটা যায় <span class="en">(Tax deducted per month)</span></div>
+      <input type="number" id="tax" placeholder="৫০০০" min="0">
+    </div>
+    <div class="field">
+      <label for="bonus">বার্ষিক বোনাস <span class="caps">(Annual Bonus) (৳)</span></label>
+      <div class="fdesc">বছরে মোট যা পান — মাসিক গড় হিসেবে যোগ হবে <span class="en">(Total yearly bonus, averaged monthly)</span></div>
+      <input type="number" id="bonus" placeholder="০" min="0">
+    </div>
+  </div>
+</section>
+
+<section id="workexp">
+  <h2 class="sec-head">কাজ-সংক্রান্ত খরচ<span class="en">(Work-Related Expenses)</span></h2>
+  <p class="sec-desc">বেতন মানেই পুরোটা আপনার নয়। কাজে যোগ দিতে গিয়ে যেসব খরচ অনিবার্যভাবে তৈরি হয়, সেগুলো বাদ দিলেই বোঝা যায় — আসলে প্রতি ঘণ্টায় আপনি কতটুকু পাচ্ছেন। <span class="en">(Your salary isn't fully yours. Subtract what you spend just to earn it.)</span></p>
+
+  <div class="grid2">
+    <div class="field">
+      <label for="wTransport">যাতায়াত <span class="caps">(Transportation) (৳)</span></label>
+      <div class="fdesc">মাসিক — বাস/রিকশা/উবার, অফিস যাওয়া-আসা <span class="en">(Monthly)</span></div>
+      <input type="number" id="wTransport" placeholder="০" min="0">
+    </div>
+    <div class="field">
+      <label for="wClothing">পোশাক ও গ্রুমিং <span class="caps">(Clothing) (৳)</span></label>
+      <div class="fdesc">মাসিক গড় — শুধু অফিসের জন্য কেনা জামা, শু, ইস্ত্রি <span class="en">(Monthly avg.)</span></div>
+      <input type="number" id="wClothing" placeholder="০" min="0">
+    </div>
+    <div class="field">
+      <label for="wMeals">বাইরে খাওয়া <span class="caps">(Work Meals) (৳)</span></label>
+      <div class="fdesc">মাসিক — কাজের দিনে লাঞ্চ/চা/স্ন্যাকের বাড়তি খরচ <span class="en">(Monthly)</span></div>
+      <input type="number" id="wMeals" placeholder="০" min="0">
+    </div>
+    <div class="field">
+      <label for="wDecompress">মন ভালো করার খরচ <span class="caps">(Decompression) (৳)</span></label>
+      <div class="fdesc">মাসিক — ক্লান্তি কাটাতে নেটফ্লিক্স, ঘুরতে যাওয়া, শপিং <span class="en">(Monthly)</span></div>
+      <input type="number" id="wDecompress" placeholder="০" min="0">
+    </div>
+    <div class="field">
+      <label for="wEducation">চাকরি-সংক্রান্ত শিক্ষা <span class="caps">(Education) (৳)</span></label>
+      <div class="fdesc">মাসিক গড় — শুধু কাজের জন্য করা কোর্স, বই, সার্টিফিকেশন <span class="en">(Monthly avg.)</span></div>
+      <input type="number" id="wEducation" placeholder="০" min="0">
+    </div>
+    <div class="field">
+      <label for="wOther">অন্যান্য <span class="caps">(Other) (৳)</span></label>
+      <div class="fdesc">মাসিক — ফোন, ইন্টারনেট বা অন্য যেকোনো কাজ-নির্ভর খরচ <span class="en">(Monthly)</span></div>
+      <input type="number" id="wOther" placeholder="০" min="0">
+    </div>
+  </div>
+</section>
+
+<section id="time">
+  <h2 class="sec-head">সময়<span class="en">(Time)</span></h2>
+
+  <div class="grid2">
+    <div class="field">
+      <label for="hrsDay">ঘণ্টা/দিন <span class="caps">(Hrs/Day)</span></label>
+      <input type="number" id="hrsDay" placeholder="৮" min="0">
+    </div>
+    <div class="field">
+      <label for="daysMonth">দিন/মাস <span class="caps">(Days/Month)</span></label>
+      <input type="number" id="daysMonth" placeholder="২২" min="0">
+    </div>
+    <div class="field">
+      <label for="commute">যাতায়াত ঘণ্টা/দিন <span class="caps">(Commute Hrs/Day)</span></label>
+      <input type="number" id="commute" placeholder="১.৫" min="0" step="0.1">
+    </div>
+  </div>
+</section>
+
+<section id="purchase">
+  <h2 class="sec-head">কেনাকাটা<span class="en">(The Purchase)</span></h2>
+
+  <div class="grid2">
+    <div class="field">
+      <label for="pName">পণ্যের নাম <span class="caps">(Product Name)</span></label>
+      <input type="text" id="pName" placeholder="যেমন: iPhone">
+    </div>
+    <div class="field">
+      <label for="pPrice">মূল্য <span class="caps">(Price) (৳)</span></label>
+      <input type="number" id="pPrice" placeholder="০" min="0">
+    </div>
+    <div class="field">
+      <label for="pFreq">ব্যবহারের ঘনত্ব <span class="caps">(Usage Frequency)</span></label>
+      <select id="pFreq">
+        <option value="daily">দৈনিক (Daily)</option>
+        <option value="weekly" selected>সাপ্তাহিক (Weekly)</option>
+        <option value="monthly">মাসিক (Monthly)</option>
+        <option value="once">একবার (One-time)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="pLifetime">আয়ুষ্কাল <span class="caps">(Lifetime) (বছর / Years)</span></label>
+      <input type="number" id="pLifetime" placeholder="৩" min="0" step="0.5">
+    </div>
+    <div class="field">
+      <label for="pNeed">প্রয়োজন না শখ? <span class="caps">(Need or Want?)</span></label>
+      <select id="pNeed">
+        <option value="need">প্রয়োজন (Need)</option>
+        <option value="want">ইচ্ছা (Want)</option>
+        <option value="pure" selected>শুধুই চাওয়া (Pure Want)</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="calc-btn" id="calcBtn">জীবন-শক্তির হিসাব করুন <span class="en">(Calculate Life Energy)</span></button>
+
+  <div class="result" id="result">
+    <div class="result-row">
+      <span class="k">প্রকৃত ঘণ্টা-মজুরি <span class="en">(Real Hourly Wage)</span></span>
+      <span class="v" id="resWage">৳০ / ঘণ্টা</span>
+    </div>
+    <div class="result-row">
+      <span class="k">জীবন-শক্তির খরচ <span class="en">(Life Energy Cost)</span></span>
+      <span class="v" id="resHoursRow">০ ঘণ্টা</span>
+    </div>
+    <div class="result-row">
+      <span class="k">কার্যদিবস হিসেবে <span class="en">(Working Days)</span></span>
+      <span class="v" id="resDays">০ দিন</span>
+    </div>
+    <div class="result-row" id="perUseRow">
+      <span class="k">প্রতিবার ব্যবহারে <span class="en">(Per Use)</span></span>
+      <span class="v" id="resPerUse">—</span>
+    </div>
+    <div class="result-row" id="oppRow">
+      <span class="k">সুযোগ-ব্যয় <span id="oppYears">৩</span> বছরে, ৫%–৯% <span class="en">(Opportunity Cost)</span></span>
+      <span class="v" id="resOpportunity">৳০ – ৳০</span>
+    </div>
+
+    <div class="lec-card">
+      <div class="lec-label">LIFE ENERGY COST</div>
+      <div class="lec-value"><span id="lecHours">০</span> <span class="unit">ঘণ্টা</span></div>
+      <div class="lec-sub" id="lecSub">এই জিনিসটির জন্য আপনার জীবন থেকে এতটুকু সময় চলে যাবে।</div>
+      <div class="lec-sub-en" id="lecSubEn">— hours of your life will go toward this purchase.</div>
+    </div>
+
+    <div class="verdict" id="verdict"></div>
+
+    <div class="think-section">
+      <div class="think-header">
+        <div class="think-title">কেনার আগে ভাবুন <span class="en">(Think Before You Buy)</span></div>
+        <div class="think-badge" id="thinkBadge">৬টি প্রশ্ন</div>
+      </div>
+      <div id="thinkList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="usecases">
+  <h2 class="sec-head">এই ক্যালকুলেটর কখন ব্যবহার করবেন<span class="en">(When to use this calculator)</span></h2>
+
+  <div class="usecase">
+    <div class="icon">📱</div>
+    <div>
+      <h3>বড় কেনাকাটার আগে <span class="en">(Before a Big Purchase)</span></h3>
+      <p>ফোন, ল্যাপটপ, গাড়ি বা আসবাবপত্রের মতো বড় খরচের সিদ্ধান্ত নেওয়ার আগে বুঝতে পারবেন এটা আসলে কত ঘণ্টার কাজের সমান।</p>
+    </div>
+  </div>
+  <div class="usecase">
+    <div class="icon">🎯</div>
+    <div>
+      <h3>আবেগের বশে কেনার আগে <span class="en">(Impulse Buying Check)</span></h3>
+      <p>সেল বা ডিসকাউন্ট দেখে হুট করে কিছু কিনতে মন চাইলে এই ক্যালকুলেটর ব্যবহার করুন। জীবন-শক্তির হিসাব আবেগকে ঠান্ডা করে।</p>
+    </div>
+  </div>
+  <div class="usecase">
+    <div class="icon">💳</div>
+    <div>
+      <h3>ঋণে কেনার আগে <span class="en">(Before Buying on Credit)</span></h3>
+      <p>ইএমআই বা ক্রেডিট কার্ডে কোনো কিছু কিনতে গেলে বুঝুন — সুদসহ এটা আসলে কত ঘণ্টার কাজের সমতুল্য।</p>
+    </div>
+  </div>
+  <div class="usecase">
+    <div class="icon">🎓</div>
+    <div>
+      <h3>শিক্ষার্থী ও নতুন চাকরিজীবীদের জন্য <span class="en">(Early Career)</span></h3>
+      <p>আয় কম থাকলে প্রতিটি টাকার মূল্য বেশি। এই ক্যালকুলেটর আপনাকে শুরু থেকেই সচেতন আর্থিক অভ্যাস গড়তে সাহায্য করবে।</p>
+    </div>
+  </div>
+  <div class="usecase">
+    <div class="icon">🏠</div>
+    <div>
+      <h3>জীবনমান পুনর্মূল্যায়নে <span class="en">(Lifestyle Reassessment)</span></h3>
+      <p>আপনার মাসিক খরচের প্রতিটি খাত কত ঘণ্টার জীবন-শক্তি নিচ্ছে তা বুঝলে কোথায় কাটছাঁট করবেন সেটা স্পষ্ট হয়।</p>
+    </div>
+  </div>
+  <div class="usecase">
+    <div class="icon">🕊️</div>
+    <div>
+      <h3>আর্থিক স্বাধীনতার পথে <span class="en">(Financial Freedom / FIRE)</span></h3>
+      <p>যারা FIRE বা আর্থিক স্বাধীনতার লক্ষ্যে কাজ করছেন, তাদের জন্য এটি একটি দৈনন্দিন সিদ্ধান্তের হাতিয়ার।</p>
+    </div>
+  </div>
+</section>
+
+<div class="quote-block">
+  <div class="bn">"আপনার টাকা বা আপনার জীবন — দুটো একই জিনিস।"</div>
+  <div class="en">"Your money or your life — they are the same thing." — Vicki Robin</div>
+</div>
+
+<footer>
+  এই ক্যালকুলেটরের ধারণা Vicki Robin-এর Your Money or Your Life বই থেকে অনুপ্রাণিত।<br>
+  <span class="en">(Inspired by the book Your Money or Your Life by Vicki Robin.)</span>
+</footer>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'life-energy-purchase-state';
+  const FIELD_IDS = ['salary','tax','bonus','wTransport','wClothing','wMeals','wDecompress','wEducation','wOther','hrsDay','daysMonth','commute','pName','pPrice','pFreq','pLifetime','pNeed'];
+  let state = {};
+  FIELD_IDS.forEach(id => state[id] = '');
+
+  const $ = id => document.getElementById(id);
+
+  function load(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        const parsed = JSON.parse(raw);
+        state = Object.assign(state, parsed);
+      }
+    }catch(e){ /* localStorage unavailable (e.g. private browsing) — continue without persistence */ }
+    FIELD_IDS.forEach(id => { if(state[id] !== '') $(id).value = state[id]; });
+  }
+
+  function queueSave(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }catch(e){ /* storage unavailable — data just won't persist across reloads */ }
+  }
+
+  FIELD_IDS.forEach(id=>{
+    $(id).addEventListener('input', ()=>{
+      state[id] = $(id).value;
+      queueSave();
+    });
+  });
+
+  function num(id){ return parseFloat($(id).value) || 0; }
+
+  function fmtBDT(n){ return '৳' + Math.round(n).toLocaleString('en-IN'); }
+
+  function getRealHourlyWage(){
+    const netIncome = num('salary') - num('tax') + (num('bonus')/12);
+    const workExpense = num('wTransport')+num('wClothing')+num('wMeals')+num('wDecompress')+num('wEducation')+num('wOther');
+    const netAdjusted = netIncome - workExpense;
+
+    const hrsDay = num('hrsDay');
+    const daysMonth = num('daysMonth');
+    const commute = num('commute');
+    const totalMonthlyHours = (hrsDay + commute) * daysMonth;
+
+    if(totalMonthlyHours <= 0) return 0;
+    const wage = netAdjusted / totalMonthlyHours;
+    return wage > 0 ? wage : 0;
+  }
+
+  function usesOverLifetime(freq, years){
+    if(years <= 0) return 1;
+    switch(freq){
+      case 'daily': return Math.round(365 * years);
+      case 'weekly': return Math.round(52 * years);
+      case 'monthly': return Math.round(12 * years);
+      case 'once':
+      default: return 1;
+    }
+  }
+
+  function fmtNum(n){ return Math.round(n).toLocaleString('en-IN'); }
+
+  function buildThinkQuestions(totalHours, totalDays, price, oppLow, oppHigh, years){
+    const hoursTxt = totalHours.toFixed(0);
+    const daysTxt = totalDays.toFixed(1);
+    const priceTxt = fmtBDT(price);
+    const oppLowTxt = fmtBDT(oppLow);
+    const oppHighTxt = fmtBDT(oppHigh);
+    const yearsTxt = years.toString().replace(/\.0$/, '');
+    const yearWordBn = years === 1 ? 'বছরে' : 'বছরে';
+    const yearWordEn = years === 1 ? 'year' : 'years';
+
+    return [
+      {
+        bn: `আপনি ${hoursTxt} ঘণ্টা কাজ করেছেন এটার জন্য।`,
+        en: `You worked ${hoursTxt} hours for this.`,
+        bodyBn: `প্রতিদিন ৮ ঘণ্টার হিসেবে করলে এটা কিনতে আপনার ${daysTxt}টি কর্মদিবস লেগেছে।`,
+        bodyEn: `That's ${daysTxt} full working days.`
+      },
+      {
+        bn: `এই ${priceTxt} বিনিয়োগ করলে ${yearsTxt} ${yearWordBn} কত হত?`,
+        en: `What if you invested ${priceTxt} for ${yearsTxt} ${yearWordEn} instead?`,
+        bodyBn: `৫%–৯% বার্ষিক রিটার্নে এই টাকা ${oppLowTxt} থেকে ${oppHighTxt} হতো।`,
+        bodyEn: `At 5%–9% annual return, this becomes ${oppLowTxt} – ${oppHighTxt}.`
+      },
+      {
+        bn: `৩০ দিন পরেও কি একইরকম কিনতে চাইবেন?`,
+        en: `Would you still want this after 30 days?`,
+        bodyBn: `আজকের আগ্রহ আর এক মাস পরের আগ্রহ প্রায়ই এক থাকে না।`,
+        bodyEn: `Desire fades. If you still want it after 30 days, it's likely a real need.`
+      },
+      {
+        bn: `এটা না কিনলে আপনার জীবন কতটুকু বদলাত?`,
+        en: `How much would your life change without this?`,
+        bodyBn: `যদি উত্তর 'খুব বেশি না' হয়, তাহলে এটা সম্ভবত চাওয়া, প্রয়োজন নয়।`,
+        bodyEn: `If the answer is 'not much', it's likely a want. Wants aren't wrong — just be conscious.`
+      },
+      {
+        bn: `এই কেনাকাটা কি আপনার কোনো আসল সমস্যার সমাধান করবে?`,
+        en: `Does this purchase solve a real problem you have?`,
+        bodyBn: `অনেক কেনাকাটা সমস্যা সমাধান করে না, বরং নতুন সমস্যা তৈরি করে — রক্ষণাবেক্ষণ, জায়গা, মনোযোগ।`,
+        bodyEn: `Many purchases create new problems: maintenance, space, attention.`
+      },
+      {
+        bn: `আপনি কি এটা নিজের জন্য কিনছেন, নাকি অন্যরা কী ভাবে সেটার জন্য?`,
+        en: `Are you buying this for yourself, or for how others will perceive you?`,
+        bodyBn: `গবেষণা বলে, সামাজিক স্বীকৃতির জন্য কেনা জিনিস দীর্ঘমেয়াদে সন্তুষ্টি দেয় না।`,
+        bodyEn: `Research shows purchases driven by social signalling rarely bring lasting satisfaction.`
+      }
+    ];
+  }
+
+  function renderThinkQuestions(list){
+    $('thinkBadge').textContent = list.length + 'টি প্রশ্ন';
+    $('thinkList').innerHTML = list.map(q => `
+      <div class="think-q">
+        <h4>${q.bn}</h4>
+        <div class="qen">(${q.en})</div>
+        <div class="qbody">${q.bodyBn} <span class="en">(${q.bodyEn})</span></div>
+      </div>
+    `).join('');
+  }
+
+  $('calcBtn').addEventListener('click', ()=>{
+    const wage = getRealHourlyWage();
+    const price = num('pPrice');
+    const resultBox = $('result');
+
+    if(wage <= 0 || price <= 0){
+      resultBox.classList.add('show');
+      $('resWage').textContent = wage > 0 ? fmtBDT(wage) + ' / ঘণ্টা' : '—';
+      $('resHoursRow').textContent = '—';
+      $('resDays').textContent = '—';
+      $('resOpportunity').textContent = '—';
+      $('lecHours').textContent = '০';
+      $('lecSub').textContent = 'আয়, সময় ও মূল্য পূরণ করুন।';
+      $('lecSubEn').textContent = 'Fill in income, time, and price to see your result.';
+      $('perUseRow').style.display = 'none';
+      $('verdict').textContent = '';
+      $('thinkList').innerHTML = '';
+      $('thinkBadge').textContent = '';
+      return;
+    }
+
+    const totalHours = price / wage;
+    const totalDays = totalHours / 8;
+    const freq = $('pFreq').value;
+    const years = num('pLifetime');
+    const uses = usesOverLifetime(freq, years);
+    const need = $('pNeed').value;
+
+    const oppYears = years > 0 ? years : 1;
+    const oppLow = price * Math.pow(1.05, oppYears);
+    const oppHigh = price * Math.pow(1.09, oppYears);
+
+    $('resWage').textContent = fmtBDT(wage) + ' / ঘণ্টা';
+    $('resHoursRow').textContent = totalHours.toFixed(1) + ' ঘণ্টা';
+    $('resDays').textContent = totalDays.toFixed(1) + ' দিন';
+    $('oppYears').textContent = oppYears.toString().replace(/\.0$/, '');
+    $('resOpportunity').textContent = fmtBDT(oppLow) + ' – ' + fmtBDT(oppHigh);
+
+    $('lecHours').textContent = fmtNum(totalHours);
+    $('lecSub').textContent = 'এই জিনিসটির জন্য আপনার জীবন থেকে এতটুকু সময় চলে যাবে।';
+    $('lecSubEn').textContent = fmtNum(totalHours) + ' hours of your life will go toward this purchase.';
+
+    if(uses > 1){
+      $('perUseRow').style.display = 'flex';
+      const costPerUse = price / uses;
+      const hoursPerUse = costPerUse / wage;
+      $('resPerUse').textContent = fmtBDT(costPerUse) + ' · ' + hoursPerUse.toFixed(2) + ' ঘণ্টা';
+    } else {
+      $('perUseRow').style.display = 'none';
+    }
+
+    let verdictText = '';
+    if(need === 'need'){
+      verdictText = 'এটি একটি প্রয়োজনীয় খরচ হিসেবে চিহ্নিত। তবুও জীবন-শক্তির হিসাবটা মনে রাখুন — সচেতন সিদ্ধান্ত সবসময় ভালো।';
+    } else if(totalHours >= 40){
+      verdictText = 'এটি প্রায় এক সপ্তাহের কর্মঘণ্টার সমান জীবন-শক্তি দাবি করছে। কেনার আগে একটু সময় নিয়ে ভাবুন — এটা কি সত্যিই এই মূল্যের যোগ্য?';
+    } else if(totalHours >= 8){
+      verdictText = 'এটি প্রায় এক কর্মদিবসের সমান জীবন-শক্তি। নিজেকে জিজ্ঞেস করুন — এই আনন্দ কি এক দিনের বিনিময়ে যোগ্য?';
+    } else {
+      verdictText = 'তুলনামূলক কম জীবন-শক্তি এতে ব্যয় হচ্ছে। তবু প্রতিটি ছোট খরচও যোগ হয়ে বড় হয় — মাসের শেষে সামগ্রিক হিসাবটাও দেখুন।';
+    }
+    $('verdict').textContent = verdictText;
+
+    renderThinkQuestions(buildThinkQuestions(totalHours, totalDays, price, oppLow, oppHigh, oppYears));
+
+    resultBox.classList.add('show');
+    resultBox.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  });
+
+  load();
+})();
+</script>
+
+</body>
+</html>
