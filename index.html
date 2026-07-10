@@ -17,7 +17,49 @@
     --accent:#8C7640;
     --accent-dark:#5C4A20;
     --card:#F0EAD6;
+    --body-text:#1E1A10;
+    --muted-body:#332B14;
+    --placeholder:#A79A78;
+    --btn-text:#FBF8EF;
   }
+  [data-theme="dark"]{
+    --bg:#15130C;
+    --ink:#F0E9D7;
+    --label:#DFCE9E;
+    --desc:#AC9D7A;
+    --line:#3C3423;
+    --accent:#CBAA6A;
+    --accent-dark:#E2C482;
+    --card:#211C13;
+    --body-text:#F0E9D7;
+    --muted-body:#CBBD98;
+    --placeholder:#6E624A;
+    --btn-text:#20180C;
+  }
+  html{ background:var(--bg); }
+  body{ transition:background-color 0.2s ease, color 0.2s ease; }
+  *{ transition:background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+
+  .theme-toggle{
+    position:fixed;
+    top:16px;
+    right:16px;
+    z-index:100;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:var(--card);
+    border:1px solid var(--line);
+    color:var(--ink);
+    font-size:17px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    padding:0;
+  }
+  .theme-toggle:hover{ border-color:var(--accent); }
   *{box-sizing:border-box;}
   body{
     margin:0;
@@ -100,7 +142,7 @@
   .concept-body{
     padding:16px 0 4px;
     font-size:14.5px;
-    color:#1E1A10;
+    color:var(--body-text);
   }
   .concept-item{
     padding:26px 0;
@@ -130,7 +172,7 @@
   }
   .concept-item .cbody{
     font-size:14.5px;
-    color:#1E1A10;
+    color:var(--body-text);
     margin-bottom:14px;
   }
   .concept-item .cquote{
@@ -168,7 +210,7 @@
   }
   .sec-desc{
     font-size:14px;
-    color:#332B14;
+    color:var(--muted-body);
     margin:0 0 28px;
     max-width:56ch;
   }
@@ -234,7 +276,10 @@
     padding-right:20px;
     cursor:pointer;
   }
-  input::placeholder{ color:#A79A78; }
+  [data-theme="dark"] select{
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0L5 6L10 0' fill='%23DFCE9E'/></svg>");
+  }
+  input::placeholder{ color:var(--placeholder); }
   input:focus, select:focus{
     outline:none;
     border-bottom:1px solid var(--accent-dark);
@@ -245,7 +290,7 @@
     width:100%;
     margin-top:12px;
     background:var(--accent);
-    color:#FBF8EF;
+    color:var(--btn-text);
     border:none;
     border-radius:4px;
     padding:16px 20px;
@@ -283,7 +328,7 @@
     gap:16px;
   }
   .result-row:first-of-type{ border-top:none; }
-  .result-row .k{ color:#332B14; }
+  .result-row .k{ color:var(--muted-body); }
   .result-row .k .en{
     font-family:'EB Garamond', serif;
     font-style:italic;
@@ -298,7 +343,7 @@
     border-radius:6px;
     font-size:13.5px;
     background:rgba(140,118,64,0.10);
-    color:#1E1A10;
+    color:var(--body-text);
   }
 
   /* ---------- Life energy highlight card ---------- */
@@ -330,7 +375,7 @@
   }
   .lec-sub{
     font-size:13.5px;
-    color:#332B14;
+    color:var(--muted-body);
     margin-top:12px;
   }
   .lec-sub-en{
@@ -398,7 +443,7 @@
   }
   .think-q .qbody{
     font-size:13.5px;
-    color:#332B14;
+    color:var(--muted-body);
   }
   .think-q .qbody .en{
     font-family:'EB Garamond', serif;
@@ -436,7 +481,7 @@
   .usecase p{
     margin:0;
     font-size:13.5px;
-    color:#332B14;
+    color:var(--muted-body);
   }
 
   /* ---------- Quote ---------- */
@@ -470,9 +515,96 @@
     color:var(--desc);
   }
   footer .en{ font-family:'EB Garamond', serif; font-style:italic; }
+
+  /* ---------- Organization footer ---------- */
+  .org-footer{
+    max-width:640px;
+    margin:0 auto;
+    padding:30px 26px 46px;
+    border-top:1px solid var(--line);
+  }
+  .org-footer-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  .org-brand{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:19px;
+    color:var(--ink);
+    display:inline-flex;
+    align-items:center;
+    white-space:nowrap;
+  }
+  .org-brand .o-mark{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:0.82em;
+    height:0.82em;
+    border:2px solid #E4231C;
+    border-radius:50%;
+    margin:0 1px;
+    position:relative;
+    top:0.02em;
+    flex-shrink:0;
+  }
+  .org-brand .o-mark span{
+    font-family:'Hind Siliguri', sans-serif;
+    font-size:0.52em;
+    font-weight:700;
+    color:#E4231C;
+    line-height:1;
+  }
+  .org-contact{
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+    align-items:flex-end;
+  }
+  .org-contact .contact-line{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:13.5px;
+    color:var(--muted-body);
+    white-space:nowrap;
+  }
+  .org-contact .contact-line svg{
+    width:18px;
+    height:18px;
+    flex-shrink:0;
+  }
+  .org-social{
+    display:flex;
+    gap:12px;
+    margin-top:24px;
+  }
+  .org-social a{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--card);
+    border:1px solid var(--line);
+  }
+  .org-social a:hover{ border-color:var(--accent); }
+  .org-social svg{ width:19px; height:19px; }
+
+  @media(max-width:560px){
+    .org-footer-top{ flex-direction:column; gap:18px; }
+    .org-contact{ width:100%; align-items:flex-end; }
+  }
 </style>
 </head>
 <body>
+
+<button id="themeToggle" class="theme-toggle" aria-label="ডার্ক মোড টগল করুন">🌙</button>
 
 <header class="hero">
   <div class="eyebrow">Your Money or Your Life</div>
@@ -522,8 +654,8 @@
         <div class="concept-num">০৫</div>
         <h3>আর্থিক স্বাধীনতার সাথে সংযোগ</h3>
         <div class="csub">The Link to Financial Independence</div>
-        <div class="cbody">প্রতিটি অপ্রয়োজনীয় কেনাকাটা দুইভাবে আর্থিক স্বাধীনতাকে দূরে ঠেলে দেয়: এক, সঞ্চয় কমায়; দুই, বিনিয়োগের সুযোগ নষ্ট করে। তখন কাজ করাটা বাধ্যতামূলক থাকে না — এটাই আর্থিক স্বাধীনতা।</div>
-        <div class="cquote">Every unnecessary purchase delays financial independence in two ways: it reduces savings, and it destroys an investment opportunity. At that moment, work becomes a choice, not a necessity. That is financial independence.</div>
+        <div class="cbody">আর্থিক স্বাধীনতা মানে হলো, আপনার বিনিয়োগ থেকে আসা আয়ই জীবনযাপনের খরচ মেটানোর জন্য যথেষ্ট — তখন কাজ করাটা আর বাধ্যতামূলক থাকে না, বরং একটা পছন্দ হয়ে দাঁড়ায়। প্রতিটি অপ্রয়োজনীয় কেনাকাটা এই লক্ষ্য থেকে দুইভাবে দূরে সরিয়ে দেয়: এক, সঞ্চয় কমায়; দুই, সেই টাকা বিনিয়োগ করার সুযোগ নষ্ট করে।</div>
+        <div class="cquote">Financial independence means the income from your investments is enough to cover your living costs — at that point, work becomes a choice, not a necessity. Every unnecessary purchase pushes this goal further away in two ways: it reduces savings, and it destroys the opportunity to invest that money.</div>
       </div>
 
     </div>
@@ -745,6 +877,39 @@
   <span class="en">(Inspired by the book Your Money or Your Life by Vicki Robin.)</span>
 </footer>
 
+<div class="org-footer">
+  <div class="org-footer-top">
+    <div class="org-brand">Inc<span class="o-mark"><span>৳</span></span>Tax Solutions</div>
+
+    <div class="org-contact">
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path d="M12 5.5a6.5 6.5 0 0 0-5.6 9.8L5.5 18.5l3.3-.9a6.5 6.5 0 1 0 3.2-12.1zm0 1.2a5.3 5.3 0 1 1 0 10.6 5.2 5.2 0 0 1-2.7-.75l-.2-.11-2 .53.54-1.95-.13-.2A5.3 5.3 0 0 1 12 6.7zm-2.9 2.55c-.14 0-.36.05-.55.27-.19.21-.72.7-.72 1.71s.74 1.98.84 2.12c.1.14 1.44 2.2 3.5 3 1.72.68 2.07.55 2.44.51.37-.04 1.2-.49 1.37-.96.17-.47.17-.87.12-.96-.05-.09-.19-.14-.4-.25-.21-.1-1.2-.59-1.39-.66-.19-.07-.32-.1-.46.1-.14.21-.53.66-.65.79-.12.14-.24.15-.45.05-.21-.1-.88-.32-1.68-1.03-.62-.55-1.04-1.24-1.16-1.45-.12-.21-.01-.32.09-.42.09-.09.21-.24.31-.36.1-.12.14-.21.21-.35.07-.14.03-.26-.02-.36-.05-.1-.46-1.13-.65-1.54-.16-.36-.33-.34-.46-.35z" fill="#fff"/></svg>
+        <span>WhatsApp: 01346 808 902</span>
+      </div>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1" y="4" width="22" height="16" rx="2" fill="#fff"/>
+          <path d="M1 6a1.5 1.5 0 0 1 1.5-1.5H6V8.5L1 6z" fill="#C5221F"/>
+          <path d="M23 6a1.5 1.5 0 0 0-1.5-1.5H18V8.5L23 6z" fill="#FBBC04"/>
+          <path d="M1 6v11.5A1.5 1.5 0 0 0 2.5 19H6V8.5z" fill="#4285F4"/>
+          <path d="M23 6v11.5A1.5 1.5 0 0 1 21.5 19H18V8.5z" fill="#34A853"/>
+          <path d="M1 6.3 12 14 23 6.3v2.2L12 16.5 1 8.5z" fill="#EA4335"/>
+        </svg>
+        <span>Gmail: incotaxsolutions@gmail.com</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="org-social">
+    <a href="https://www.facebook.com/IncoTaxBD" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M13.5 8.5h1.8V6.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.4v2.1H6.1V15h2.3v7h2.9v-7h2.2l.4-2.5h-2.6v-1.8c0-.7.2-1.2 1.2-1.2z" fill="#fff"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/company/incotax-solutions" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path d="M7.1 9.8h2.5V17H7.1zM8.35 8.7a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9zM11 9.8h2.4v1h.03c.34-.6 1.16-1.24 2.4-1.24 2.56 0 3.03 1.62 3.03 3.73V17h-2.5v-3.24c0-.77-.02-1.77-1.08-1.77-1.08 0-1.25.83-1.25 1.71V17H11z" fill="#fff"/></svg>
+    </a>
+  </div>
+</div>
+
 <script>
 (function(){
   const STORAGE_KEY = 'life-energy-purchase-state';
@@ -940,6 +1105,35 @@
     resultBox.scrollIntoView({ behavior:'smooth', block:'nearest' });
   });
 
+  // ---------- Dark mode ----------
+  const THEME_KEY = 'life-energy-theme';
+
+  function applyTheme(theme){
+    document.documentElement.setAttribute('data-theme', theme);
+    $('themeToggle').textContent = theme === 'dark' ? '☀️' : '🌙';
+  }
+
+  function loadTheme(){
+    let theme = null;
+    try{ theme = localStorage.getItem(THEME_KEY); }catch(e){ /* no saved preference yet */ }
+    if(!theme){
+      theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    applyTheme(theme);
+  }
+
+  function saveTheme(theme){
+    try{ localStorage.setItem(THEME_KEY, theme); }catch(e){ /* fails quietly */ }
+  }
+
+  $('themeToggle').addEventListener('click', ()=>{
+    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    saveTheme(next);
+  });
+
+  loadTheme();
   load();
 })();
 </script>
