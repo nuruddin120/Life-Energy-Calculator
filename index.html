@@ -739,6 +739,11 @@
       <label for="commute">যাতায়াত ঘণ্টা/দিন <span class="caps">(Commute Hrs/Day)</span></label>
       <input type="number" id="commute" placeholder="১.৫" min="0" step="0.1">
     </div>
+    <div class="field">
+      <label for="prepTime">প্রস্তুতির সময় (ঘণ্টা/দিন) <span class="caps">(Prep Time, Hrs/Day)</span></label>
+      <div class="fdesc">অফিসে যাওয়ার আগে তৈরি হতে যে সময় লাগে <span class="en">(Getting ready before work)</span></div>
+      <input type="number" id="prepTime" placeholder="০.৫" min="0" step="0.1">
+    </div>
   </div>
 </section>
 
@@ -913,7 +918,7 @@
 <script>
 (function(){
   const STORAGE_KEY = 'life-energy-purchase-state';
-  const FIELD_IDS = ['salary','tax','bonus','wTransport','wClothing','wMeals','wDecompress','wEducation','wOther','hrsDay','daysMonth','commute','pName','pPrice','pFreq','pLifetime','pNeed'];
+  const FIELD_IDS = ['salary','tax','bonus','wTransport','wClothing','wMeals','wDecompress','wEducation','wOther','hrsDay','daysMonth','commute','prepTime','pName','pPrice','pFreq','pLifetime','pNeed'];
   let state = {};
   FIELD_IDS.forEach(id => state[id] = '');
 
@@ -955,7 +960,8 @@
     const hrsDay = num('hrsDay');
     const daysMonth = num('daysMonth');
     const commute = num('commute');
-    const totalMonthlyHours = (hrsDay + commute) * daysMonth;
+    const prepTime = num('prepTime');
+    const totalMonthlyHours = (hrsDay + commute + prepTime) * daysMonth;
 
     if(totalMonthlyHours <= 0) return 0;
     const wage = netAdjusted / totalMonthlyHours;
