@@ -670,17 +670,17 @@
   <div class="grid2">
     <div class="field">
       <label for="salary">মাসিক বেতন <span class="caps">(Monthly Salary) (৳)</span></label>
-      <input type="number" id="salary" placeholder="৫০০০০" min="0">
+      <input type="number" id="salary" value="0" min="0">
     </div>
     <div class="field">
       <label for="tax">মাসিক ট্যাক্স <span class="caps">(Monthly Tax) (৳)</span></label>
       <div class="fdesc">প্রতি মাসে যে পরিমাণ ট্যাক্স কাটা যায় <span class="en">(Tax deducted per month)</span></div>
-      <input type="number" id="tax" placeholder="৫০০০" min="0">
+      <input type="number" id="tax" value="0" min="0">
     </div>
     <div class="field">
       <label for="bonus">বার্ষিক বোনাস <span class="caps">(Annual Bonus) (৳)</span></label>
       <div class="fdesc">বছরে মোট যা পান — মাসিক গড় হিসেবে যোগ হবে <span class="en">(Total yearly bonus, averaged monthly)</span></div>
-      <input type="number" id="bonus" placeholder="০" min="0">
+      <input type="number" id="bonus" value="0" min="0">
     </div>
   </div>
 </section>
@@ -693,32 +693,32 @@
     <div class="field">
       <label for="wTransport">যাতায়াত <span class="caps">(Transportation) (৳)</span></label>
       <div class="fdesc">মাসিক — বাস/রিকশা/উবার, অফিস যাওয়া-আসা <span class="en">(Monthly)</span></div>
-      <input type="number" id="wTransport" placeholder="০" min="0">
+      <input type="number" id="wTransport" value="0" min="0">
     </div>
     <div class="field">
       <label for="wClothing">পোশাক ও গ্রুমিং <span class="caps">(Clothing) (৳)</span></label>
       <div class="fdesc">মাসিক গড় — শুধু অফিসের জন্য কেনা জামা, শু, ইস্ত্রি <span class="en">(Monthly avg.)</span></div>
-      <input type="number" id="wClothing" placeholder="০" min="0">
+      <input type="number" id="wClothing" value="0" min="0">
     </div>
     <div class="field">
       <label for="wMeals">বাইরে খাওয়া <span class="caps">(Work Meals) (৳)</span></label>
       <div class="fdesc">মাসিক — কাজের দিনে লাঞ্চ/চা/স্ন্যাকের বাড়তি খরচ <span class="en">(Monthly)</span></div>
-      <input type="number" id="wMeals" placeholder="০" min="0">
+      <input type="number" id="wMeals" value="0" min="0">
     </div>
     <div class="field">
       <label for="wDecompress">মন ভালো করার খরচ <span class="caps">(Decompression) (৳)</span></label>
       <div class="fdesc">মাসিক — ক্লান্তি কাটাতে নেটফ্লিক্স, ঘুরতে যাওয়া, শপিং <span class="en">(Monthly)</span></div>
-      <input type="number" id="wDecompress" placeholder="০" min="0">
+      <input type="number" id="wDecompress" value="0" min="0">
     </div>
     <div class="field">
       <label for="wEducation">চাকরি-সংক্রান্ত শিক্ষা <span class="caps">(Education) (৳)</span></label>
       <div class="fdesc">মাসিক গড় — শুধু কাজের জন্য করা কোর্স, বই, সার্টিফিকেশন <span class="en">(Monthly avg.)</span></div>
-      <input type="number" id="wEducation" placeholder="০" min="0">
+      <input type="number" id="wEducation" value="0" min="0">
     </div>
     <div class="field">
       <label for="wOther">অন্যান্য <span class="caps">(Other) (৳)</span></label>
       <div class="fdesc">মাসিক — ফোন, ইন্টারনেট বা অন্য যেকোনো কাজ-নির্ভর খরচ <span class="en">(Monthly)</span></div>
-      <input type="number" id="wOther" placeholder="০" min="0">
+      <input type="number" id="wOther" value="0" min="0">
     </div>
   </div>
 </section>
@@ -729,20 +729,20 @@
   <div class="grid2">
     <div class="field">
       <label for="hrsDay">ঘণ্টা/দিন <span class="caps">(Hrs/Day)</span></label>
-      <input type="number" id="hrsDay" placeholder="৮" min="0">
+      <input type="number" id="hrsDay" value="0" min="0">
     </div>
     <div class="field">
       <label for="daysMonth">দিন/মাস <span class="caps">(Days/Month)</span></label>
-      <input type="number" id="daysMonth" placeholder="২২" min="0">
+      <input type="number" id="daysMonth" value="0" min="0">
     </div>
     <div class="field">
       <label for="commute">যাতায়াত ঘণ্টা/দিন <span class="caps">(Commute Hrs/Day)</span></label>
-      <input type="number" id="commute" placeholder="১.৫" min="0" step="0.1">
+      <input type="number" id="commute" value="0" min="0" step="0.1">
     </div>
     <div class="field">
       <label for="prepTime">প্রস্তুতির সময় (ঘণ্টা/দিন) <span class="caps">(Prep Time, Hrs/Day)</span></label>
       <div class="fdesc">অফিসে যাওয়ার আগে তৈরি হতে যে সময় লাগে <span class="en">(Getting ready before work)</span></div>
-      <input type="number" id="prepTime" placeholder="০.৫" min="0" step="0.1">
+      <input type="number" id="prepTime" value="0" min="0" step="0.1">
     </div>
   </div>
 </section>
@@ -757,7 +757,7 @@
     </div>
     <div class="field">
       <label for="pPrice">মূল্য <span class="caps">(Price) (৳)</span></label>
-      <input type="number" id="pPrice" placeholder="০" min="0">
+      <input type="number" id="pPrice" value="0" min="0">
     </div>
     <div class="field">
       <label for="pFreq">ব্যবহারের ঘনত্ব <span class="caps">(Usage Frequency)</span></label>
@@ -770,7 +770,7 @@
     </div>
     <div class="field">
       <label for="pLifetime">আয়ুষ্কাল <span class="caps">(Lifetime) (বছর / Years)</span></label>
-      <input type="number" id="pLifetime" placeholder="৩" min="0" step="0.5">
+      <input type="number" id="pLifetime" value="0" min="0" step="0.5">
     </div>
     <div class="field">
       <label for="pNeed">প্রয়োজন না শখ? <span class="caps">(Need or Want?)</span></label>
@@ -923,6 +923,9 @@
   FIELD_IDS.forEach(id => state[id] = '');
 
   const $ = id => document.getElementById(id);
+
+  // Auto-select the default "0" (or any value) on focus so typing replaces it immediately
+  document.querySelectorAll('input[type=number]').forEach(el => el.addEventListener('focus', () => el.select()));
 
   function load(){
     try{
