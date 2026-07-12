@@ -917,39 +917,10 @@
 
 <script>
 (function(){
-  const STORAGE_KEY = 'life-energy-purchase-state';
-  const FIELD_IDS = ['salary','tax','bonus','wTransport','wClothing','wMeals','wDecompress','wEducation','wOther','hrsDay','daysMonth','commute','prepTime','pName','pPrice','pFreq','pLifetime','pNeed'];
-  let state = {};
-  FIELD_IDS.forEach(id => state[id] = '');
-
   const $ = id => document.getElementById(id);
 
   // Auto-select the default "0" (or any value) on focus so typing replaces it immediately
   document.querySelectorAll('input[type=number]').forEach(el => el.addEventListener('focus', () => el.select()));
-
-  function load(){
-    try{
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if(raw){
-        const parsed = JSON.parse(raw);
-        state = Object.assign(state, parsed);
-      }
-    }catch(e){ /* localStorage unavailable (e.g. private browsing) — continue without persistence */ }
-    FIELD_IDS.forEach(id => { if(state[id] !== '') $(id).value = state[id]; });
-  }
-
-  function queueSave(){
-    try{
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }catch(e){ /* storage unavailable — data just won't persist across reloads */ }
-  }
-
-  FIELD_IDS.forEach(id=>{
-    $(id).addEventListener('input', ()=>{
-      state[id] = $(id).value;
-      queueSave();
-    });
-  });
 
   function num(id){ return parseFloat($(id).value) || 0; }
 
@@ -1143,7 +1114,6 @@
   });
 
   loadTheme();
-  load();
 })();
 </script>
 
